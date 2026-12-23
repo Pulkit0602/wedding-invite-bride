@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf3ec">
+  <title>Khushboo &amp; Pulkit · Wedding Invitation</title>
+  <meta name="description" content="18 January 2027 · Chevron Banquets, Noida. Tap to open your invitation.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Link preview (WhatsApp, Instagram, iMessage…).
+       WhatsApp needs FULL links here. If the site address changes, update these.
+       TODO: og:url, og:image and twitter:image still point at the old (all-functions) site.
+       After deploying this bride's-side site, replace https://wedding-invite-ten-puce.vercel.app/
+       with its own address, or WhatsApp will show the old preview image. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Khushboo &amp; Pulkit are getting married">
+  <meta property="og:description" content="18 January 2027 · Chevron Banquets, Noida. Tap to open your invitation.">
+  <meta property="og:url" content="https://wedding-invite-ten-puce.vercel.app/">
+  <meta property="og:image" content="https://wedding-invite-ten-puce.vercel.app/assets/og-image.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="प ख monogram — Khushboo &amp; Pulkit, 18 January 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wedding-invite-ten-puce.vercel.app/assets/og-image.jpg?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Amita:wght@400&family=Great+Vibes&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Palace gate shown first; tap to swing the doors open (built in script.js) -->
+  <div class="gate" id="gate"></div>
+
+  <main id="invitation">
+
+    <!-- 1. COVER -->
+    <section class="cover" id="cover">
+      <div class="cover-art" id="coverArt"></div>
+      <div class="cover-inner">
+        <p class="blessing" id="coverBlessing"></p>
+        <div class="crest"><span id="crestLetters"></span></div>
+        <p class="caps" id="coverEyebrow"></p>
+        <h1 class="script" id="coverName1"></h1>
+        <span class="amp">&amp;</span>
+        <h1 class="script" id="coverName2"></h1>
+      </div>
+    </section>
+
+    <!-- 2. INVITATION -->
+    <section class="panel">
+      <div class="reveal center">
+        <p class="italic" id="inviteLine1"></p>
+        <p class="italic small" id="inviteLine2"></p>
+        <div class="couple-name">
+          <h2 class="script big" id="name1"></h2>
+          <p class="surname" id="surname1"></p>
+          <p class="parents grandparents" id="grandparents1"></p>
+          <p class="parents" id="parents1"></p>
+        </div>
+        <div class="amp-row"><span class="amp">with</span></div>
+        <div class="couple-name">
+          <h2 class="script big" id="name2"></h2>
+          <p class="surname" id="surname2"></p>
+          <p class="parents grandparents" id="grandparents2"></p>
+          <p class="parents" id="parents2"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROPOSAL -->
+    <section class="panel" id="storySection">
+      <div class="reveal center">
+        <p class="caps" id="storyEyebrow"></p>
+        <h2 class="script" id="storyHeading"></h2>
+        <div class="photo-frame"><img id="proposalImg" alt="The proposal"></div>
+        <p class="body-text" id="storyText"></p>
+      </div>
+    </section>
+
+    <!-- 4. GALLERY -->
+    <section class="panel" id="gallerySection">
+      <div class="reveal center">
+        <p class="caps" id="galleryEyebrow"></p>
+        <h2 class="script" id="galleryHeading"></h2>
+      </div>
+      <div class="carousel" id="carousel"></div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <!-- 5. SCRATCH TO REVEAL -->
+    <section class="panel">
+      <div class="reveal center">
+        <p class="caps" id="scratchEyebrow"></p>
+        <h2 class="script" id="scratchHeading"></h2>
+        <div class="scratch-wrap" id="scratchWrap">
+          <svg class="heart-under" viewBox="0 0 100 92" aria-hidden="true">
+            <path d="M50 90 C 20 68, 0 50, 0 27 C 0 11, 12 0, 27 0 C 37 0, 45 6, 50 14 C 55 6, 63 0, 73 0 C 88 0, 100 11, 100 27 C 100 50, 80 68, 50 90 Z"/>
+          </svg>
+          <div class="heart-date">
+            <strong id="dateDay"></strong>
+            <span id="dateMonth"></span>
+            <span id="dateYear"></span>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <p class="italic small after-text" id="scratchAfter"></p>
+      </div>
+    </section>
+
+    <!-- 6. COUNTDOWN -->
+    <section class="panel short">
+      <div class="reveal center">
+        <p class="caps" id="countdownEyebrow"></p>
+        <h2 class="script" id="countdownHeading"></h2>
+        <div class="countdown">
+          <div><strong id="days">00</strong><span>Days</span></div>
+          <div><strong id="hours">00</strong><span>Hours</span></div>
+          <div><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. THE WEDDING -->
+    <section class="panel">
+      <div class="reveal center">
+        <h2 class="script">The Wedding</h2>
+      </div>
+      <div class="events" id="events"></div>
+    </section>
+
+    <!-- 8. FAMILIES -->
+    <section class="panel">
+      <div class="reveal center">
+        <div class="photo-frame arch"><img id="familiesImg" alt="Families"></div>
+        <h2 class="script" id="familiesHeading"></h2>
+        <div class="families" id="families"></div>
+      </div>
+    </section>
+
+    <!-- 8b. PHOTO ALBUM: guest uploads + photographer QR -->
+    <section class="panel" id="albumSection">
+      <div class="reveal center">
+        <p class="caps" id="albumEyebrow"></p>
+        <h2 class="script" id="albumHeading"></h2>
+        <p class="body-text" id="albumIntro"></p>
+      </div>
+      <div class="album-cards">
+        <div class="card album-card reveal center" id="uploadCard">
+          <div class="album-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></div>
+          <h3 class="album-title">Share your clicks</h3>
+          <p class="body-text" id="uploadText"></p>
+          <label class="field" id="uploaderNameField">
+            <span class="caps">Your Name</span>
+            <input type="text" id="uploaderName" placeholder="So we know whom to thank">
+          </label>
+          <input type="file" id="uploadInput" accept="image/*,video/*" multiple hidden>
+          <button class="red-btn" id="uploadBtn" type="button">Upload Photos</button>
+          <ul class="upload-list" id="uploadList"></ul>
+          <p class="upload-note" id="uploadNote"></p>
+        </div>
+        <div class="card album-card reveal center" id="albumCard">
+          <div class="album-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div>
+          <h3 class="album-title">Official photos</h3>
+          <p class="body-text" id="albumText"></p>
+          <div class="qr-frame" id="qrFrame"><div id="qrCode"></div></div>
+          <a class="red-btn" id="albumBtn" target="_blank" rel="noopener">Open Album</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section class="panel">
+      <form class="card reveal center" id="rsvpForm">
+        <div class="sprig">✦</div>
+        <h2 class="script" id="rsvpHeading"></h2>
+        <p class="body-text" id="rsvpText"></p>
+
+        <label class="field">
+          <span class="caps">Full Name</span>
+          <input type="text" id="rsvpName" placeholder="Please type your name" required>
+        </label>
+
+        <div class="field">
+          <span class="caps">Number of Guests</span>
+          <div class="stepper">
+            <button type="button" id="guestMinus" aria-label="Fewer guests">−</button>
+            <output id="guestCount">1</output>
+            <button type="button" id="guestPlus" aria-label="More guests">+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="caps">Attending</span>
+          <div class="checks" id="rsvpEvents"></div>
+        </div>
+
+        <button class="red-btn" type="submit">Send RSVP</button>
+
+        <div class="rsvp-contacts" id="rsvpContacts">
+          <p class="caps">For any help, call</p>
+          <div class="contact-grid" id="contactGrid"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- 10. WISHES -->
+    <section class="panel">
+      <form class="card reveal center" id="wishForm">
+        <p class="caps">Your Wishes</p>
+        <h2 class="script" id="wishHeading"></h2>
+        <p class="body-text" id="wishText"></p>
+        <label class="field">
+          <span class="caps">Your Name</span>
+          <input type="text" id="wishName" required>
+        </label>
+        <label class="field">
+          <span class="caps">Your Message</span>
+          <textarea id="wishMsg" rows="4" maxlength="200" required></textarea>
+          <small class="counter"><span id="wishCount">0</span> / 200</small>
+        </label>
+        <button class="red-btn" type="submit">Leave Message</button>
+      </form>
+    </section>
+
+    <!-- 11. THANK YOU -->
+    <section class="panel short thanks">
+      <div class="reveal center">
+        <p class="caps" id="thanksHeading"></p>
+        <p class="italic" id="thanksText"></p>
+        <div class="crest small"><span id="crestLetters2"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <button class="music-btn" id="musicBtn" aria-label="Toggle music" hidden>♫</button>
+  <audio id="music" loop></audio>
+
+
+  <!-- Reusable watercolour flower corner -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="flora">
+        <g fill="#9fb48a" opacity=".75">
+          <ellipse cx="40" cy="90" rx="9" ry="30" transform="rotate(-40 40 90)"/>
+          <ellipse cx="80" cy="40" rx="9" ry="30" transform="rotate(-60 80 40)"/>
+          <ellipse cx="25" cy="140" rx="7" ry="24" transform="rotate(-15 25 140)"/>
+          <ellipse cx="125" cy="22" rx="7" ry="24" transform="rotate(-75 125 22)"/>
+          <ellipse cx="95" cy="95" rx="6" ry="20" transform="rotate(-45 95 95)"/>
+        </g>
+        <g fill="#c7d4b0" opacity=".7">
+          <ellipse cx="60" cy="120" rx="6" ry="22" transform="rotate(-25 60 120)"/>
+          <ellipse cx="120" cy="60" rx="6" ry="22" transform="rotate(-65 120 60)"/>
+        </g>
+        <g opacity=".85">
+          <circle cx="30" cy="35" r="26" fill="#f2b8b5"/>
+          <circle cx="30" cy="35" r="15" fill="#eaa0a0"/>
+          <circle cx="30" cy="35" r="6" fill="#d98585"/>
+          <circle cx="72" cy="70" r="16" fill="#f7cfc6"/>
+          <circle cx="72" cy="70" r="7" fill="#eeb0a8"/>
+          <circle cx="15" cy="85" r="11" fill="#f9dcd3"/>
+          <circle cx="88" cy="15" r="11" fill="#f9dcd3"/>
+          <circle cx="50" cy="12" r="5" fill="#f2b8b5"/>
+          <circle cx="10" cy="60" r="5" fill="#f2b8b5"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="config.js"></script>
+  <script src="monogram.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

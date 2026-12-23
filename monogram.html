@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monogram · Print</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400&family=Great+Vibes&family=Cinzel:wght@600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=block" rel="stylesheet">
+  <style>
+    /* Print version of the monogram for the room / welcome board.
+       Open this page and press Ctrl+P (A4, margins: none, background graphics: on).
+       ?peach=1 → soft peach background (like a watercolour card).
+       ?dark=1 → deep cocoa background with champagne gold (for the metallic styles).
+       ?export=1 → fills the window (used to make the PNG files), &bg=none → transparent. */
+    @page { size: A4; margin: 0; }
+    html, body { margin: 0; }
+    body { min-height: 100vh; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 45%, #fffdf8, #f6ecda); }
+    .sheet { width: min(88vw, 560px); }
+    .sheet svg { display: block; width: 100%; height: auto; }
+    body.export .sheet { width: 100vw; }
+    body.dark { background: radial-gradient(ellipse at 50% 40%, #4a2f28, #2e1c18); }
+    body.peach { background: radial-gradient(ellipse at 50% 40%, #fff1e8, #f8d3c3); }
+    body.transparent { background: transparent; }
+    @media print {
+      body { min-height: 297mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet { width: 150mm; }
+    }
+  </style>
+  <script src="config.js"></script>
+  <script src="monogram.js"></script>
+</head>
+<body>
+  <div class="sheet" id="sheet"></div>
+  <script>
+    const { partner1, partner2 } = WEDDING_CONFIG.couple;
+    const { day, month, year } = WEDDING_CONFIG.wedding;
+    const mm = String(new Date(`${month} 1, 2000`).getMonth() + 1).padStart(2, "0");
+    const first = (n) => n.split(" ")[0].toUpperCase();
+    const q = new URLSearchParams(location.search);
+    document.getElementById("sheet").innerHTML = monogramSVG({
+      tone: q.has("dark") ? "light" : "rose",
+      variant: WEDDING_CONFIG.monogram,
+      a: (WEDDING_CONFIG.monogramLetters || [partner1[0]])[0],
+      b: (WEDDING_CONFIG.monogramLetters || [, partner2[0]])[1],
+      names: `${first(partner1)} &amp; ${first(partner2)}`,
+      date: `${day} · ${mm} · ${year}`
+    });
+    if (q.has("dark")) document.body.classList.add("dark");
+    if (q.has("peach")) document.body.classList.add("peach");
+    if (q.has("export")) document.body.classList.add("export");
+    if (q.get("bg") === "none") document.body.classList.add("transparent");
+  </script>
+</body>
+</html>
